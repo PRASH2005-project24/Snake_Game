@@ -1,0 +1,292 @@
+@import "tailwindcss";
+
+/* ===== BASE RESET & TYPOGRAPHY ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'JetBrains Mono', monospace;
+  background: #050505;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-orbitron {
+  font-family: 'Orbitron', sans-serif;
+}
+
+/* ===== CUSTOM SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #111;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00ffff, #ff00ff);
+  border-radius: 3px;
+}
+
+/* ========================================
+   KEYFRAME ANIMATIONS (15+)
+   ======================================== */
+
+/* 1. Neon flicker effect */
+@keyframes neonFlicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    text-shadow:
+      0 0 4px #fff,
+      0 0 11px #fff,
+      0 0 19px #fff,
+      0 0 40px #00ffff,
+      0 0 80px #00ffff;
+  }
+  20%, 24%, 55% {
+    text-shadow: none;
+  }
+}
+
+/* 2. Glitch text distortion */
+@keyframes glitch {
+  0%   { transform: translate(0); }
+  20%  { transform: translate(-3px, 3px); filter: hue-rotate(90deg); }
+  40%  { transform: translate(-3px, -3px); filter: hue-rotate(180deg); }
+  60%  { transform: translate(3px, 3px); filter: hue-rotate(270deg); }
+  80%  { transform: translate(3px, -3px); filter: hue-rotate(360deg); }
+  100% { transform: translate(0); filter: hue-rotate(0deg); }
+}
+
+/* 3. CRT scanline sweep */
+@keyframes scanline {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+/* 4. Floating particles rising */
+@keyframes floatParticle {
+  0%   { transform: translateY(0) translateX(0); opacity: 0; }
+  10%  { opacity: 0.8; }
+  25%  { transform: translateY(-25vh) translateX(40px); }
+  50%  { transform: translateY(-50vh) translateX(-25px); opacity: 0.6; }
+  75%  { transform: translateY(-75vh) translateX(50px); opacity: 0.3; }
+  100% { transform: translateY(-100vh) translateX(0); opacity: 0; }
+}
+
+/* 5. Pulsing glow for buttons/icons */
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 5px currentColor, 0 0 10px currentColor; }
+  50%      { box-shadow: 0 0 18px currentColor, 0 0 36px currentColor, 0 0 54px currentColor; }
+}
+
+/* 6. Breathing scale for food */
+@keyframes breathe {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50%      { opacity: 1; transform: scale(1.2); }
+}
+
+/* 7. Color-cycling border glow for game board */
+@keyframes borderGlow {
+  0%, 100% { border-color: #ff00ff; box-shadow: 0 0 18px rgba(255,0,255,0.5), inset 0 0 18px rgba(255,0,255,0.08); }
+  33%      { border-color: #00ffff; box-shadow: 0 0 18px rgba(0,255,255,0.5), inset 0 0 18px rgba(0,255,255,0.08); }
+  66%      { border-color: #39ff14; box-shadow: 0 0 18px rgba(57,255,20,0.5), inset 0 0 18px rgba(57,255,20,0.08); }
+}
+
+/* 8. Spinning vinyl disc */
+@keyframes spinDisc {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* 9. Waveform bar bounce */
+@keyframes waveBar {
+  0%, 100% { height: 4px; }
+  50%      { height: 20px; }
+}
+
+/* 10. Slide up entrance */
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+/* 11. Animated background grid movement */
+@keyframes gridMove {
+  0%   { background-position: 0 0; }
+  100% { background-position: 30px 30px; }
+}
+
+/* 12. Text glow pulse */
+@keyframes textGlow {
+  0%, 100% { text-shadow: 0 0 5px currentColor, 0 0 10px currentColor; }
+  50%      { text-shadow: 0 0 12px currentColor, 0 0 24px currentColor, 0 0 48px currentColor; }
+}
+
+/* 13. Radial flash on eat */
+@keyframes eatFlash {
+  0%   { opacity: 0.6; transform: scale(0.5); }
+  50%  { opacity: 0.3; transform: scale(1.2); }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+
+/* 14. Ambient orb drift */
+@keyframes orbDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25%      { transform: translate(20px, -15px) scale(1.05); }
+  50%      { transform: translate(-10px, 20px) scale(0.95); }
+  75%      { transform: translate(15px, 10px) scale(1.02); }
+}
+
+/* 15. Title shimmer */
+@keyframes titleShimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* 16. Fade in */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ===== UTILITY ANIMATION CLASSES ===== */
+.animate-neon-flicker  { animation: neonFlicker 3s infinite; }
+.animate-glitch        { animation: glitch 0.3s ease-in-out infinite; }
+.animate-scanline      { animation: scanline 8s linear infinite; }
+.animate-pulse-glow    { animation: pulseGlow 2s ease-in-out infinite; }
+.animate-breathe       { animation: breathe 2s ease-in-out infinite; }
+.animate-border-glow   { animation: borderGlow 4s ease-in-out infinite; }
+.animate-spin-disc     { animation: spinDisc 3s linear infinite; }
+.animate-slide-up      { animation: slideUp 0.6s ease-out forwards; }
+.animate-grid-move     { animation: gridMove 4s linear infinite; }
+.animate-text-glow     { animation: textGlow 2s ease-in-out infinite; }
+.animate-orb-drift     { animation: orbDrift 12s ease-in-out infinite; }
+.animate-fade-in       { animation: fadeIn 0.8s ease-out forwards; }
+
+/* ===== GAME GRID LINES ===== */
+.game-grid-overlay {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+}
+
+/* ===== CRT SCANLINE OVERLAY ===== */
+.crt-overlay::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.07) 2px,
+    rgba(0, 0, 0, 0.07) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ===== ANIMATED BACKGROUND GRID ===== */
+.bg-grid-animated {
+  background-image:
+    linear-gradient(rgba(0,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,0,255,0.025) 1px, transparent 1px);
+  background-size: 30px 30px;
+  animation: gridMove 4s linear infinite;
+}
+
+/* ===== TOUCH D-PAD ===== */
+.dpad-btn {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: rgba(57, 255, 20, 0.08);
+  border: 1.5px solid rgba(57, 255, 20, 0.3);
+  color: #39ff14;
+  font-size: 22px;
+  transition: all 0.15s;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.dpad-btn:active {
+  background: rgba(57, 255, 20, 0.3);
+  box-shadow: 0 0 20px rgba(57, 255, 20, 0.5);
+  transform: scale(0.9);
+}
+
+/* ===== KEY BADGE ===== */
+.key-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.4);
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 0.05em;
+  transition: all 0.2s ease;
+}
+
+/* ===== GLASSMORPHISM CARD ===== */
+.glass-card {
+  background: linear-gradient(145deg, rgba(12,12,18,0.9), rgba(18,14,22,0.9));
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow:
+    0 0 20px rgba(0,255,255,0.04),
+    0 0 40px rgba(255,0,255,0.02),
+    0 4px 24px rgba(0,0,0,0.6),
+    inset 0 1px 0 rgba(255,255,255,0.04);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: 16px;
+}
+
+/* ===== TITLE SHIMMER ===== */
+.title-shimmer {
+  background-size: 200% auto;
+  animation: titleShimmer 4s linear infinite;
+}
+
+/* ===== SNAKE COLOR SYNC ===== */
+@keyframes snakeGlow {
+  0%, 100% { background-color: #ff00ff; box-shadow: 0 0 5px rgba(255,0,255,0.6); }
+  33%      { background-color: #00ffff; box-shadow: 0 0 5px rgba(0,255,255,0.6); }
+  66%      { background-color: #39ff14; box-shadow: 0 0 5px rgba(57,255,20,0.6); }
+}
+
+@keyframes snakeHeadGlow {
+  0%, 100% { background-color: #ff00ff; box-shadow: 0 0 10px #ff00ff, 0 0 20px rgba(255,0,255,0.5); }
+  33%      { background-color: #00ffff; box-shadow: 0 0 10px #00ffff, 0 0 20px rgba(0,255,255,0.5); }
+  66%      { background-color: #39ff14; box-shadow: 0 0 10px #39ff14, 0 0 20px rgba(57,255,20,0.5); }
+}
+
+.animate-snake-glow {
+  animation: snakeGlow 4s ease-in-out infinite;
+}
+
+.animate-snake-head {
+  animation: snakeHeadGlow 4s ease-in-out infinite;
+}
